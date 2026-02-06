@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হস্তশিল্প প্রিমিয়াম শপ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; }
+        .top-banner { background: #ff4757; color: white; text-align: center; padding: 10px; font-weight: bold; position: sticky; top: 0; z-index: 1000; }
+        .header { background: #fff; text-align: center; padding: 20px; border-bottom: 3px solid #b83280; }
+        .container { max-width: 600px; margin: 15px auto; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        
+        .product-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .product-card { border: 1px solid #eee; border-radius: 12px; overflow: hidden; text-align: center; padding-bottom: 10px; }
+        .product-img { width: 100%; height: auto; border-bottom: 1px solid #eee; }
+        .product-title { font-size: 18px; font-weight: bold; margin: 10px 0; }
+        .price { color: #b83280; font-weight: bold; font-size: 16px; }
+
+        .order-section { background: #f1f5f9; padding: 20px; border-radius: 12px; margin-top: 25px; border: 1px solid #cbd5e0; }
+        .item-row { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+        .item-row label { font-weight: bold; display: block; margin-bottom: 8px; }
+        
+        .controls { display: flex; gap: 10px; }
+        select, input, textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; margin-top: 5px; }
+
+        .summary-box { background: #fff; padding: 15px; border-radius: 8px; margin-top: 20px; border: 2px dashed #b83280; }
+        .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; }
+        .total-line { font-size: 20px; color: #b83280; border-top: 1px solid #ddd; pt: 10px; margin-top: 10px; }
+
+        .order-btn { background: #25d366; color: white; border: none; width: 100%; padding: 18px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 20px; }
+        .notice { font-size: 13px; color: #d32f2f; background: #fff3f3; padding: 10px; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="top-banner">🎉 সিজন শেষ অফার! শীতের শালে ১০% বিশেষ ছাড়!</div>
+
+<div class="header"><h1>প্রিমিয়াম হস্তশিল্প শপ</h1></div>
+
+<div class="container">
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="https://i.ibb.co/fz52YXzv/image.jpg" class="product-img">
+            <div class="product-title">পুতির সুপার টিস্যু বক্স</div>
+            <div class="price">১২০০ টাকা</div>
+        </div>
+        <div class="product-card">
+            <img src="https://i.supaimg.com/b15c95e9-663f-45ff-87bc-adf8da78fd05.png" class="product-img">
+            <div class="product-title">প্রিমিয়াম পুতির ব্যাগ</div>
+            <div class="price">৭০০ টাকা</div>
+        </div>
+        <div class="product-card">
+            <img src="https://i.supaimg.com/902d2e2b-bafb-4104-b4be-5b79e9a10685.png" class="product-img">
+            <div class="product-title">নকশী কাঁথা শীতের শাল</div>
+            <div class="price">১৮০০ টাকা (১০% ছাড়)</div>
+        </div>
+        <div class="product-card">
+            <img src="https://i.supaimg.com/22d3731c-190a-4730-badf-772f7ca41378.jpg" class="product-img">
+            <div class="product-title">পুতির চাবির রিং</div>
+            <div class="price">১০০ টাকা</div>
+        </div>
+        <div class="product-card">
+            <img src="https://i.supaimg.com/26312a45-7caa-4e17-8ef0-d6800df4e3dc.png" class="product-img">
+            <div class="product-title">পুতির ফুলদানি</div>
+            <div class="price">৭০০ টাকা</div>
+        </div>
+    </div>
+
+    <div class="order-section">
+        <h3>অর্ডার ফর্ম (ক্যাশ অন ডেলিভারি)</h3>
+        <form id="orderForm" action="https://formspree.io/f/mreazdjb" method="POST">
+            
+            <input type="text" name="Name" id="name" placeholder="আপনার নাম" required>
+            <input type="text" name="Phone" id="phone" placeholder="মোবাইল নম্বর" required>
+            <textarea name="Address" id="address" rows="2" placeholder="পূর্ণ ঠিকানা (জেলা, থানা, গ্রাম)" required></textarea>
+            
+            <select name="Area" id="area" onchange="calculateTotal()" required>
+                <option value="70">সিলেটের ভিতরে (ডেলিভারি ৭০৳)</option>
+                <option value="150">সিলেটের বাইরে (ডেলিভারি ১৫০৳)</option>
+            </select>
+
+            <p style="font-weight: bold; margin: 15px 0 5px;">পণ্য নির্বাচন করুন:</p>
+
+            <div class="item-row">
+                <label>পুতির টিস্যু বক্স (১২০০৳)</label>
+                <select name="Qty_Tissue" id="qty1" onchange="calculateTotal()">
+                    <option value="0">পরিমাণ ০</option>
+                    <script>for(let i=1;i<=10;i++) document.write(`<option value="${i}">${i} টি</option>`)</script>
+                </select>
+            </div>
+
+            <div class="item-row">
+                <label>পুতির ব্যাগ (৭০০৳)</label>
+                <select name="Qty_Bag" id="qty2" onchange="calculateTotal()">
+                    <option value="0">পরিমাণ ০</option>
+                    <script>for(let i=1;i<=10;i++) document.write(`<option value="${i}">${i} টি</option>`)</script>
+                </select>
+            </div>
+
+            <div class="item-row">
+                <label>নকশী কাঁথা শাল (১৮০০৳)</label>
+                <div class="controls">
+                    <select name="Color_Shawl">
+                        <option value="ক্রিম">ক্রিম</option><option value="সাদা">সাদা</option><option value="কালো">কালো</option><option value="লাল">লাল</option>
+                    </select>
+                    <select name="Qty_Shawl" id="qty3" onchange="calculateTotal()">
+                        <option value="0">পরিমাণ ০</option>
+                        <script>for(let i=1;i<=10;i++) document.write(`<option value="${i}">${i} টি</option>`)</script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <label>চাবির রিং (১০০৳)</label>
+                <div class="controls">
+                    <select name="Color_Ring">
+                        <option value="ক্রিম">ক্রিম</option><option value="সাদা">সাদা</option><option value="কালো">কালো</option><option value="লাল">লাল</option>
+                    </select>
+                    <select name="Qty_Ring" id="qty4" onchange="calculateTotal()">
+                        <option value="0">পরিমাণ ০</option>
+                        <script>for(let i=1;i<=10;i++) document.write(`<option value="${i}">${i} টি</option>`)</script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <label>পুতির ফুলদানি (৭০০৳)</label>
+                <div class="controls">
+                    <select name="Color_Vase">
+                        <option value="ক্রিম">ক্রিম</option><option value="সাদা">সাদা</option><option value="কালো">কালো</option><option value="লাল">লাল</option>
+                    </select>
+                    <select name="Qty_Vase" id="qty5" onchange="calculateTotal()">
+                        <option value="0">পরিমাণ ০</option>
+                        <script>for(let i=1;i<=10;i++) document.write(`<option value="${i}">${i} টি</option>`)</script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-line"><span>সাবটোটাল:</span> <span id="subtotal">০</span>৳</div>
+                <div class="summary-line"><span>ডেলিভারি চার্জ:</span> <span id="delivery">৭০</span>৳</div>
+                <div class="summary-line total-line"><span>মোট বিল:</span> <span id="grandtotal">০</span>৳</div>
+                <input type="hidden" name="Total_Bill" id="hidden_total">
+            </div>
+
+            <button type="button" onclick="submitOrder()" class="order-btn">
+                <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার করুন
+            </button>
+            <div class="notice">হাতে তৈরি পণ্য হওয়ায় ডেলিভারি পেতে ৭-১০ দিন সময় লাগতে পারে।</div>
+        </form>
+    </div>
+</div>
+
+<div class="footer">যোগাযোগ: 01319719264 | estor1west@gmail.com</div>
+
+<script>
+    function calculateTotal() {
+        const prices = [1200, 700, 1800, 100, 700];
+        let subtotal = 0;
+        for(let i=1; i<=5; i++) {
+            subtotal += document.getElementById('qty'+i).value * prices[i-1];
+        }
+        const delivery = parseInt(document.getElementById('area').value);
+        const grandtotal = subtotal > 0 ? subtotal + delivery : 0;
+        
+        document.getElementById('subtotal').innerText = subtotal;
+        document.getElementById('delivery').innerText = delivery;
+        document.getElementById('grandtotal').innerText = grandtotal;
+        document.getElementById('hidden_total').value = grandtotal + " TK";
+    }
+
+    function submitOrder() {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const total = document.getElementById('grandtotal').innerText;
+        
+        if(!name || !phone || total == "0") {
+            alert("দয়া করে নাম, ফোন এবং অন্তত একটি পণ্য সিলেক্ট করুন।");
+            return;
+        }
+        
+        document.getElementById('orderForm').submit();
+        setTimeout(() => {
+            const msg = `নতুন অর্ডার!\nনাম: ${name}\nফোন: ${phone}\nমোট বিল: ${total} টাকা\nবিস্তারিত ইমেইলে পাঠানো হয়েছে।`;
+            window.open(`https://wa.me/8801319719264?text=${encodeURIComponent(msg)}`, '_blank');
+        }, 1000);
+    }
+</script>
+</body>
+</html>
